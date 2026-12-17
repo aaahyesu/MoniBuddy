@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "MoniBuddy",
-  "version": "0.1.55",
+  "version": "0.1.56",
   "identifier": "com.monibuddy.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -71,6 +71,9 @@
       "icons/128x128.png",
       "icons/henry.w@example.net"
     ],
+    "macOS": {
+      "signingIdentity": "-"
+    },
     "windows": {
       "nsis": {
         "installMode": "currentUser"
