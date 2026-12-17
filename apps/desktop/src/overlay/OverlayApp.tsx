@@ -397,6 +397,39 @@ export function OverlayApp() {
     void invokeSafe("set_click_through", { enabled: true });
   }, []);
 
+  // macOS: 입력창이 하단 Dock에 가리지 않도록 Dock 높이(--dock-inset)만큼 띄운다.
+  // 오버레이 창 하단과 모니터 workArea(Dock·메뉴바 제외 영역) 하단의 차이 = Dock 높이.
+  useEffect(() => {
+    if (!/Mac/i.test(navigator.userAgent)) return;
+    let disposed = false;
+    const update = async () => {
+      try {
+        const { getCurrentWindow, currentMonitor } = await import("@tauri-apps/api/window");
+        const win = getCurrentWindow();
+        const [monitor, pos, size, scale] = await Promise.all([
+          currentMonitor(),
+          win.outerPosition(),
+          win.outerSize(),
+          win.scaleFactor(),
+        ]);
+        if (disposed || !monitor) return;
+        const workBottom = monitor.workArea.position.y + monitor.workArea.size.height;
+        const inset = Math.max(0, pos.y + size.height - workBottom) / scale;
+        document.body.style.setProperty("--dock-inset", `${Math.round(inset)}px`);
+      } catch {
+        // 브라우저 미리보기 등 Tauri 밖에서는 무시
+      }
+    };
+    void update();
+    window.addEventListener("resize", update);
+    window.addEventListener("focus", update);
+    return () => {
+      disposed = true;
+      window.removeEventListener("resize", update);
+      window.removeEventListener("focus", update);
+    };
+  }, []);
+
   const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
   const [members, setMembers] = useState<Member[]>([]);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
