@@ -31,7 +31,7 @@
 - `main`에 push 되면 `Release desktop` 워크플로가 **Windows NSIS(`.exe`)** 와 **macOS DMG** 를 빌드해 GitHub Releases에 올립니다.
 - Releases 탭에서
   - Windows: `MoniBuddy_*_x64-setup.exe`
-  - macOS: `MoniBuddy_*_*.dmg` (유니버설, App Store 아님)
+  - macOS: `MoniBuddy_*_aarch64.dmg` (Apple Silicon 전용, App Store 아님)
 - macOS 첫 실행 시 Gatekeeper 경고 → **우클릭 → 열기** (또는 `xattr -cr /Applications/MoniBuddy.app`)
 
 ### 서버 (Render)
