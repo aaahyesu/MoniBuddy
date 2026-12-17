@@ -5,6 +5,32 @@
 
 ---
 
+## v0.1.54 — macOS 자동 업데이트·Apple Silicon 전용 빌드
+
+**배포일:** 2026-12-17  
+**대상:** 데스크톱
+
+### 증상
+- macOS 설치본(v0.1.53)에서 업데이트 확인 실패 배너:
+  `None of the fallback platforms ["darwin-aarch64-app", "darwin-aarch64"] were found`
+
+### 원인
+- 릴리즈 워크플로 macOS 빌드가 `--bundles dmg` 만 생성 → 업데이터용 `.app.tar.gz`/`.sig` 미생성 → `latest.json`에 darwin 항목 없음
+
+### 수정
+- macOS 빌드를 `--bundles app,dmg --target aarch64-apple-darwin` 로 변경 (Intel Mac 지원 중단, 빌드 시간 단축)
+- 이 플랫폼용 업데이트가 없을 때는 오류 배너 대신 최신 상태로 처리
+- 버전 0.1.54
+
+### 참고
+- v0.1.53 macOS 설치본은 자동 업데이트 불가 → v0.1.54 DMG를 한 번 수동 설치해야 이후부터 자동 업데이트
+
+### 배포 체크
+- [ ] Release desktop `v0.1.54` (Windows NSIS + macOS aarch64 DMG)
+- [ ] `latest.json`에 `darwin-aarch64` 항목 포함 확인
+
+---
+
 ## v0.1.53 — macOS 오버레이 투명·Dock 위 입력창
 
 **배포일:** 2026-12-17  

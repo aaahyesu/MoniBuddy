@@ -21,10 +21,11 @@ jobs:
           - platform: windows-latest
             label: Windows NSIS
             args: "--bundles nsis"
-          # App Store 아님 — GitHub Releases용 미서명 DMG (Intel + Apple Silicon)
+          # App Store 아님 — GitHub Releases용 미서명 DMG (Apple Silicon 전용)
+          # app 번들도 만들어야 업데이터용 .app.tar.gz/.sig 가 생성되어 latest.json 에 darwin 항목이 들어감
           - platform: macos-latest
             label: macOS DMG
-            args: "--bundles dmg --target universal-apple-darwin"
+            args: "--bundles app,dmg --target aarch64-apple-darwin"
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
@@ -39,9 +40,9 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Add Apple universal targets
+      - name: Add Apple Silicon target
         if: runner.os == 'macOS'
-        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+        run: rustup target add aarch64-apple-darwin
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
@@ -77,7 +78,7 @@ jobs:
             - 이미 설치되어 있으면 앱이 자동으로 업데이트를 확인합니다.
 
             ### macOS (App Store 아님)
-            - `MoniBuddy_*_*.dmg` 를 받아 설치하세요. (Intel + Apple Silicon 유니버설)
+            - `MoniBuddy_*_*.dmg` 를 받아 설치하세요. (Apple Silicon M1 이상 전용, Intel Mac 미지원)
             - 처음 실행 시 “확인되지 않은 개발자” 경고가 나면 **우클릭 → 열기**로 실행하세요.
             - 또는 터미널: `xattr -cr /Applications/MoniBuddy.app`
 

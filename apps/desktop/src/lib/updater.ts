@@ -13,6 +13,11 @@ export type UpdateStatus =
 
 let pendingUpdate: Update | null = null;
 
+/** latest.json 에 이 OS/아키텍처용 항목이 없을 때 (예: 해당 플랫폼 빌드 미포함 릴리즈) */
+function isPlatformMissingError(message: string): boolean {
+  return /fallback platforms|platform .* (was|were) not found/i.test(message);
+}
+
 export function canUseUpdater(): boolean {
   return isTauri() && Boolean(import.meta.env.PROD);
 }
@@ -40,6 +45,11 @@ export async function checkForUpdate(
   } catch (err) {
     pendingUpdate = null;
     const message = err instanceof Error ? err.message : String(err);
+    // 이 플랫폼용 업데이트가 아직 없으면 오류 배너 대신 최신 상태로 둔다
+    if (isPlatformMissingError(message)) {
+      onStatus?.({ kind: "upToDate" });
+      return null;
+    }
     onStatus?.({ kind: "error", message });
     return null;
   }
