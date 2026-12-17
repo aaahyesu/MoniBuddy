@@ -5,6 +5,32 @@
 
 ---
 
+## v0.1.55 — macOS 오버레이·초대 버튼 클릭
+
+**배포일:** 2026-12-17  
+**대상:** 데스크톱
+
+### 증상
+- macOS 설치본에서 초대 알림(말풍선·토스트)의 입장/거절 버튼이 눌리지 않음
+
+### 원인
+- 비활성 앱 창의 첫 클릭이 앱 활성화에만 쓰이고 웹뷰로 전달되지 않음 (`acceptFirstMouse` 꺼짐)
+- 오버레이가 모니터 전체 크기라 하단이 Dock 뒤에 깔림 — Dock이 alwaysOnTop 창보다 위라 그 영역 클릭을 가로챔
+
+### 수정
+- overlay / invite-toast 창에 `acceptFirstMouse: true` (macOS 전용 옵션)
+- macOS에서 오버레이를 workArea(메뉴바·Dock 제외)에 맞춤 → 캐릭터 경로·말풍선·클릭 판정이 보이는 영역 안
+- 초대 토스트도 workArea 기준 우하단 배치 (Windows는 기존 동작 유지)
+- 버전 0.1.55
+
+### 검증
+- macOS 로컬 `npm run dev:desktop` 에서 초대 버튼·위치 고정 버튼 클릭 확인
+
+### 배포 체크
+- [ ] Release desktop `v0.1.55` (Windows NSIS + macOS aarch64 DMG)
+
+---
+
 ## v0.1.54 — macOS 자동 업데이트·Apple Silicon 전용 빌드
 
 **배포일:** 2026-12-17  
