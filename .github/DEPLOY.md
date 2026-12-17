@@ -5,6 +5,34 @@
 
 ---
 
+## v0.1.56 — macOS 설치본 "손상된 파일" 수정
+
+**배포일:** 2026-12-17  
+**대상:** 데스크톱
+
+### 증상
+- v0.1.54~0.1.55 macOS DMG 설치 후 "손상되었기 때문에 열 수 없습니다" — "그래도 열기"도 불가
+
+### 원인
+- aarch64 단일 빌드는 실행 파일만 linker 서명(adhoc)되고 앱 번들은 미서명 → Gatekeeper가 손상으로 판정
+- 이전 universal 빌드는 lipo 과정에서 서명이 제거돼 "확인되지 않은 개발자"(그래도 열기 가능)로 처리됐음
+
+### 수정
+- `bundle.macOS.signingIdentity: "-"` 로 앱 번들 전체 ad-hoc 서명
+- 버전 0.1.56
+
+### 검증
+- 로컬 release 빌드 `codesign --verify --deep --strict` 통과, 실행 확인
+
+### 참고
+- 이미 설치된 0.1.54~0.1.55는 `xattr -cr /Applications/MoniBuddy.app` 후 실행 (자동 업데이트로 받은 앱은 격리 속성이 없어 영향 없음)
+
+### 배포 체크
+- [ ] Release desktop `v0.1.56`
+- [ ] 릴리즈 DMG `codesign --verify --deep --strict` 통과 확인
+
+---
+
 ## v0.1.55 — macOS 오버레이·초대 버튼 클릭
 
 **배포일:** 2026-12-17  

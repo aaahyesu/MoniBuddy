@@ -1,6 +1,6 @@
 [package]
 name = "monibuddy"
-version = "0.1.55"
+version = "0.1.56"
 description = "MoniBuddy — monitor-edge character buddies with invite chat"
 authors = ["MoniBuddy"]
 edition = "2021"
