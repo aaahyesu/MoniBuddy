@@ -5,6 +5,32 @@
 
 ---
 
+## v0.1.53 — macOS 오버레이 투명·Dock 위 입력창
+
+**배포일:** 2026-12-17  
+**대상:** 데스크톱
+
+### 증상
+- macOS에서 오버레이가 흰 배경으로 화면을 덮어 다른 앱을 선택할 수 없음
+- 캐릭터 클릭 시 뜨는 채팅 입력창이 하단 Dock에 가려짐
+
+### 원인
+- macOS는 Tauri `macOSPrivateApi` 없이 WebView 투명 배경이 적용되지 않음 (Windows는 불필요)
+- 입력창이 화면 하단 고정(`bottom: 24px`)이라 Dock 영역과 겹침
+
+### 수정
+- `macos-private-api` feature + `macOSPrivateApi: true` 로 투명 오버레이 지원
+- 모니터 workArea 기준 Dock 높이(`--dock-inset`)만큼 입력창·위치 고정 바를 위로 띄움 (Windows·Dock 자동 숨김은 기존 위치)
+- 버전 0.1.53
+
+### 검증
+- macOS 로컬 `npm run dev:desktop` 에서 투명 오버레이·클릭 통과·Dock 위 입력창 확인
+
+### 배포 체크
+- [ ] Release desktop `v0.1.53` (Windows NSIS + macOS DMG)
+
+---
+
 ## v0.1.52 — 사진 확대·스케치 난이도·가요
 
 **배포일:** 2026-11-19  

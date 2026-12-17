@@ -75,6 +75,13 @@
   pointer-events: auto;
 }
 
+/* macOS: Dock 높이(--dock-inset, OverlayApp에서 계산)만큼 위로 띄운다.
+   Windows나 Dock 자동 숨김일 때는 0px → 기존 위치 그대로 */
+.cursor-composer,
+.reposition-bar {
+  bottom: calc(24px + var(--dock-inset, 0px));
+}
+
 .composer-plus-menu {
   justify-self: start;
   display: grid;
