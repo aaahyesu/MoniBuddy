@@ -504,13 +504,23 @@ fn show_invite_toast(app: AppHandle) -> Result<(), String> {
     let logical_w = 360.0;
     let logical_h = 168.0;
     let margin = 20.0;
+    // Windows 작업표시줄 여백 (macOS는 workArea가 Dock을 이미 제외)
+    #[cfg(not(target_os = "macos"))]
     let taskbar_pad = 48.0;
+    #[cfg(target_os = "macos")]
+    let taskbar_pad = 0.0;
 
     let _ = win.set_size(tauri::LogicalSize::new(logical_w, logical_h));
 
     if let Ok(Some(monitor)) = app.primary_monitor() {
-        let screen = monitor.size();
-        let origin = monitor.position();
+        // macOS: workArea 기준(Dock 위) 우하단. Windows는 기존처럼 작업표시줄 여백으로 처리.
+        #[cfg(target_os = "macos")]
+        let (screen, origin) = {
+            let area = monitor.work_area();
+            (area.size, area.position)
+        };
+        #[cfg(not(target_os = "macos"))]
+        let (screen, origin) = (*monitor.size(), *monitor.position());
         let scale = monitor.scale_factor();
         let pw = (logical_w * scale).round() as i32;
         let ph = (logical_h * scale).round() as i32;
@@ -615,8 +625,15 @@ fn setup_overlay(app: &AppHandle) -> Result<(), String> {
         .ok_or_else(|| "overlay missing".to_string())?;
 
     if let Ok(Some(monitor)) = app.primary_monitor() {
-        let size = monitor.size();
-        let pos = monitor.position();
+        // macOS: Dock·메뉴바는 alwaysOnTop 창보다 위에 그려져 그 영역 클릭을 가로챈다.
+        // 오버레이를 workArea(둘을 뺀 영역)에 맞춰 캐릭터·말풍선·입력창이 항상 클릭 가능하게 한다.
+        #[cfg(target_os = "macos")]
+        let (pos, size) = {
+            let area = monitor.work_area();
+            (area.position, area.size)
+        };
+        #[cfg(not(target_os = "macos"))]
+        let (pos, size) = (*monitor.position(), *monitor.size());
         let _ = overlay.set_position(tauri::PhysicalPosition::new(pos.x, pos.y));
         let _ = overlay.set_size(tauri::PhysicalSize::new(size.width, size.height));
     }
