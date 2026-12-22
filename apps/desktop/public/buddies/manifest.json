@@ -309,6 +309,160 @@
       ]
     },
     {
+      "id": "hamzzi_scent",
+      "label": "꼬순내",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_scent", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_scent", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_scent", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_scent_sub",
+      "label": "꼬순내자막",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_scent_sub", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_scent_sub", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_scent_sub", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_trash",
+      "label": "쓰레기",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_trash", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_trash", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_trash", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_trash_sub",
+      "label": "쓰레기자막",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_trash_sub", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_trash_sub", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_trash_sub", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_usagi",
+      "label": "우사기",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_usagi", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_usagi", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_usagi", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_usagi_sub",
+      "label": "우사기자막",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_usagi_sub", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_usagi_sub", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_usagi_sub", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_stare",
+      "label": "스읍",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_stare", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_stare", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_stare", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_stare_sub",
+      "label": "스읍자막",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_stare_sub", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_stare_sub", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_stare_sub", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_butt",
+      "label": "뿌릿",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_butt", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_butt", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_butt", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_butt_sub",
+      "label": "뿌릿자막",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_butt_sub", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_butt_sub", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_butt_sub", "label": "성체" }
+      ]
+    },
+    {
+      "id": "hamzzi_throw",
+      "label": "짤투척",
+      "group": "hamzzi",
+      "displaySize": 80,
+      "free": true,
+      "grows": true,
+      "ext": "gif",
+      "stages": [
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_throw", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_throw", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_throw", "label": "성체" }
+      ]
+    },
+    {
       "id": "roro_clap",
       "label": "박수",
       "group": "roro",
