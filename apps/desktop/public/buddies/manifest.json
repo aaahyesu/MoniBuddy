@@ -351,17 +351,17 @@
       ]
     },
     {
-      "id": "hamzzi_trash_sub",
-      "label": "쓰레기자막",
+      "id": "hamzzi_trash_expand",
+      "label": "쓰레기확대",
       "group": "hamzzi",
       "displaySize": 80,
       "free": true,
       "grows": true,
       "ext": "gif",
       "stages": [
-        { "stage": 0, "scale": 0.55, "file": "hamzzi_trash_sub", "label": "애기" },
-        { "stage": 1, "scale": 0.78, "file": "hamzzi_trash_sub", "label": "성장" },
-        { "stage": 2, "scale": 1.0, "file": "hamzzi_trash_sub", "label": "성체" }
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_trash_expand", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_trash_expand", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_trash_expand", "label": "성체" }
       ]
     },
     {
@@ -379,17 +379,17 @@
       ]
     },
     {
-      "id": "hamzzi_usagi_sub",
-      "label": "우사기자막",
+      "id": "hamzzi_usagi_mirror",
+      "label": "우사기미러",
       "group": "hamzzi",
       "displaySize": 80,
       "free": true,
       "grows": true,
       "ext": "gif",
       "stages": [
-        { "stage": 0, "scale": 0.55, "file": "hamzzi_usagi_sub", "label": "애기" },
-        { "stage": 1, "scale": 0.78, "file": "hamzzi_usagi_sub", "label": "성장" },
-        { "stage": 2, "scale": 1.0, "file": "hamzzi_usagi_sub", "label": "성체" }
+        { "stage": 0, "scale": 0.55, "file": "hamzzi_usagi_mirror", "label": "애기" },
+        { "stage": 1, "scale": 0.78, "file": "hamzzi_usagi_mirror", "label": "성장" },
+        { "stage": 2, "scale": 1.0, "file": "hamzzi_usagi_mirror", "label": "성체" }
       ]
     },
     {
